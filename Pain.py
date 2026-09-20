@@ -91,7 +91,6 @@ if CRYPTOBOT_TOKEN and CRYPTOPAY_AVAILABLE:
 
 class Emoji:
     """Централизованное хранилище эмодзи"""
-    # Основные
     WAVE = "👋"
     SPARKLES = "✨"
     CROWN = "👑"
@@ -106,7 +105,6 @@ class Emoji:
     KEY = "🔑"
     SHIELD = "🛡️"
     
-    # Навигация
     ARROW_LEFT = "⬅️"
     ARROW_RIGHT = "➡️"
     ARROW_UP = "⬆️"
@@ -114,7 +112,6 @@ class Emoji:
     BACK = "🔙"
     HOME = "🏠"
     
-    # Категории и документы
     FOLDER = "📁"
     DOCUMENT = "📄"
     PASSPORT = "🛂"
@@ -122,7 +119,6 @@ class Emoji:
     IMAGE = "🖼"
     CAMERA = "📸"
     
-    # Действия
     CHOOSE = "✅"
     CANCEL = "🚫"
     REFRESH = "🔄"
@@ -130,20 +126,17 @@ class Emoji:
     SEND = "📤"
     EDIT = "✏️"
     
-    # Оплата
     MONEY = "💰"
     CARD = "💳"
     COIN = "🪙"
     GIFT = "🎁"
     DIAMOND = "💎"
     
-    # Статистика
     CHART = "📊"
     USERS = "👥"
     SUCCESS = "✅"
     TIME = "⏱"
     
-    # Прочее
     WAND = "🪄"
     MAGIC = "✨"
     ROCKET = "🚀"
@@ -158,14 +151,12 @@ class Emoji:
 class UIText:
     """Централизованные тексты интерфейса"""
     
-    # Главное меню
     MAIN_MENU_TITLE = f"{Emoji.WAVE} <b>Добро пожаловать!</b>"
     MAIN_MENU_SUBTITLE = "Профессиональный генератор документов"
     MAIN_MENU_CHOOSE = f"{Emoji.FOLDER} <b>Выберите категорию:</b>"
     MAIN_MENU_ADMIN_PRICE = f"{Emoji.CROWN} <b>Бесплатный доступ</b> (админ)"
     MAIN_MENU_USER_PRICE = f"{Emoji.MONEY} <b>Стоимость:</b> {{price}} USDT за фото"
     
-    # Подписка
     SUBSCRIPTION_TITLE = f"{Emoji.LOCK} <b>Требуется подписка</b>"
     SUBSCRIPTION_TEXT = (
         f"Для использования бота необходимо\n"
@@ -177,7 +168,6 @@ class UIText:
     SUBSCRIPTION_SUCCESS = f"{Emoji.CHECK} Подписка подтверждена!"
     SUBSCRIPTION_FAILED = f"{Emoji.CROSS} Вы ещё не подписались"
     
-    # Выбор шаблона
     TEMPLATE_TITLE = f"{Emoji.IMAGE} <b>Выбор шаблона</b>"
     TEMPLATE_CATEGORY = f"{Emoji.FOLDER} <b>Категория:</b> {{category}}"
     TEMPLATE_NAME = f"{Emoji.DOCUMENT} <b>Шаблон:</b> {{name}}"
@@ -185,14 +175,12 @@ class UIText:
     TEMPLATE_WATERMARK_NOTE = f"<i>{Emoji.WARNING} Предпросмотр с водяными знаками</i>"
     TEMPLATE_CHOOSE = f"{Emoji.CHOOSE} Выбрать"
     
-    # Ввод данных
     INPUT_TITLE = f"{Emoji.EDIT} <b>Введите данные</b>"
     INPUT_FIELDS_HEADER = f"{Emoji.DOCUMENT} <b>10 строк данных:</b>"
     INPUT_EXAMPLE_HEADER = f"{Emoji.SPARKLES} <b>Пример:</b>"
     INPUT_HINT = f"{Emoji.INFO} Отправьте данные одним сообщением"
     INPUT_ERROR = f"{Emoji.WARNING} Нужно ровно 10 строк! Сейчас: {{count}}"
     
-    # Оплата
     PAYMENT_TITLE = f"{Emoji.CARD} <b>Счёт на оплату</b>"
     PAYMENT_AMOUNT = f"{Emoji.COIN} <b>Сумма:</b> {{amount}} USDT"
     PAYMENT_ID = f"{Emoji.KEY} <b>ID:</b> <code>{{id}}</code>"
@@ -207,7 +195,6 @@ class UIText:
     PAYMENT_PENDING = f"{Emoji.TIME} Платёж ещё не обнаружен"
     PAYMENT_ERROR = f"{Emoji.CROSS} Ошибка создания счёта"
     
-    # Админ
     ADMIN_FREE_MODE = f"{Emoji.CROWN} <b>Админский режим</b>\n\nГенерация бесплатно"
     ADMIN_RESULT = f"{Emoji.SUCCESS} <b>Фото готово!</b>\n\n{Emoji.CROWN} Админский режим"
     ADMIN_BROADCAST_TITLE = f"{Emoji.MEGAPHONE} <b>Режим рассылки</b>"
@@ -231,10 +218,8 @@ class UIText:
     ADMIN_NO_USERS = f"{Emoji.CROSS} Нет пользователей для рассылки"
     ADMIN_NO_RIGHTS = f"{Emoji.CROSS} Недостаточно прав"
     
-    # Статистика
     STATS_TITLE = f"{Emoji.CHART} <b>Статистика бота</b>"
     
-    # Ошибки
     ERROR_GENERIC = f"{Emoji.CROSS} Произошла ошибка. Попробуйте позже"
     ERROR_SESSION = f"{Emoji.WARNING} Сессия истекла. Введите /start"
     ERROR_NO_TEMPLATES = f"{Emoji.CROSS} Нет доступных шаблонов"
@@ -442,7 +427,7 @@ class Database:
             
             conn.commit()
     
-    def add_user(self, user_id: int, username: str = None, 
+    def add_user(self, user_id: int, username: str = None,
                  first_name: str = None, last_name: str = None):
         with self._get_connection() as conn:
             conn.execute(
@@ -628,25 +613,27 @@ class WatermarkEngine:
     Улучшенный движок водяных знаков.
     
     Особенности:
-    - Многослойные водяные знаки (крупные + мелкие)
-    - Диагональная сетка
-    - Центральный крупный знак
+    - Многослойные водяные знаки (крупные + мелкие + центральный)
+    - Высокая видимость (opacity 120-180)
+    - Двойной контур текста (чёрная обводка + белая заливка)
+    - Диагональная сетка под углом
     - Микротекст по краям
-    - Разные стили для разных типов
-    - Плавная прозрачность
+    - Заметный центральный штамп
     """
     
-    MAIN_TEXTS = ["DEMO", "SAMPLE", "NOT VALID"]
-    RU_TEXTS = ["ОБРАЗЕЦ", "ТЕСТ", "НЕДЕЙСТВИТЕЛЕН"]
-    MICRO_TEXT = "DEMO • SAMPLE • NOT VALID • ОБРАЗЕЦ • ТЕСТ • "
+    MAIN_TEXTS = ["DEMO", "SAMPLE", "NOT VALID", "COPY"]
+    RU_TEXTS = ["ОБРАЗЕЦ", "ТЕСТ", "НЕДЕЙСТВИТЕЛЕН", "КОПИЯ"]
+    MICRO_TEXT = "DEMO • SAMPLE • NOT VALID • ОБРАЗЕЦ • ТЕСТ • НЕДЕЙСТВИТЕЛЕН • "
     
     @classmethod
     def _get_font(cls, size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
         """Загружает шрифт для водяных знаков"""
         font_names = (
-            ["arialbd.ttf", "Arial_Bold.ttf", "DejaVuSans-Bold.ttf"]
+            ["arialbd.ttf", "Arial_Bold.ttf", "DejaVuSans-Bold.ttf",
+             "LiberationSans-Bold.ttf", "FreeSansBold.ttf"]
             if bold else
-            ["arial.ttf", "Arial.ttf", "DejaVuSans.ttf"]
+            ["arial.ttf", "Arial.ttf", "DejaVuSans.ttf",
+             "LiberationSans-Regular.ttf"]
         )
         
         search_paths = [
@@ -669,17 +656,36 @@ class WatermarkEngine:
         return ImageFont.load_default()
     
     @classmethod
+    def _draw_text_with_outline(cls, draw: ImageDraw.Draw, position: Tuple[int, int],
+                                 text: str, font: ImageFont.FreeTypeFont,
+                                 fill: Tuple[int, int, int, int],
+                                 outline: Tuple[int, int, int, int],
+                                 outline_width: int = 2) -> None:
+        """Рисует текст с контуром для лучшей видимости"""
+        x, y = position
+        
+        # Рисуем контур (обводку) во все стороны
+        for dx in range(-outline_width, outline_width + 1):
+            for dy in range(-outline_width, outline_width + 1):
+                if dx == 0 and dy == 0:
+                    continue
+                draw.text((x + dx, y + dy), text, font=font, fill=outline, anchor="mm")
+        
+        # Рисуем основной текст
+        draw.text((x, y), text, font=font, fill=fill, anchor="mm")
+    
+    @classmethod
     def _create_diagonal_grid(cls, size: Tuple[int, int]) -> Image.Image:
-        """Создаёт слой с диагональной сеткой текста"""
+        """Создаёт слой с диагональной сеткой текста — ХОРОШО ЗАМЕТНЫЙ"""
         layer = Image.new("RGBA", size, (0, 0, 0, 0))
         draw = ImageDraw.Draw(layer)
         
         width, height = size
-        font = cls._get_font(72, bold=True)
+        font = cls._get_font(80, bold=True)
         
-        # Диагональные линии под углом -30°
-        spacing_x = 340
-        spacing_y = 180
+        # Более плотная сетка
+        spacing_x = 280
+        spacing_y = 160
         
         texts = cls.MAIN_TEXTS + cls.RU_TEXTS
         
@@ -687,38 +693,31 @@ class WatermarkEngine:
             for x in range(-width, width * 2, spacing_x):
                 text = random.choice(texts)
                 
-                # Создаём отдельный слой для повёрнутого текста
                 bbox = draw.textbbox((0, 0), text, font=font)
                 tw = bbox[2] - bbox[0]
                 th = bbox[3] - bbox[1]
                 
                 txt_layer = Image.new(
                     "RGBA",
-                    (tw + 80, th + 80),
+                    (tw + 120, th + 120),
                     (0, 0, 0, 0)
                 )
                 txt_draw = ImageDraw.Draw(txt_layer)
                 
-                # Мягкая прозрачность
-                opacity = random.randint(50, 75)
+                # ЗАМЕТНАЯ прозрачность
+                opacity = random.randint(120, 170)
                 
-                # Тень для объёма
-                txt_draw.text(
-                    (40 + tw // 2 + 1, 40 + th // 2 + 1),
-                    text, font=font,
-                    fill=(0, 0, 0, opacity // 3),
-                    anchor="mm"
-                )
+                center = (60 + tw // 2, 60 + th // 2)
                 
-                # Основной текст
-                txt_draw.text(
-                    (40 + tw // 2, 40 + th // 2),
-                    text, font=font,
+                # Тёмный контур для видимости на светлом фоне
+                cls._draw_text_with_outline(
+                    txt_draw, center, text, font,
                     fill=(255, 255, 255, opacity),
-                    anchor="mm"
+                    outline=(0, 0, 0, opacity // 2),
+                    outline_width=2
                 )
                 
-                # Поворот
+                # Случайный угол
                 angle = random.randint(-35, -25)
                 txt_layer = txt_layer.rotate(
                     angle, expand=1, resample=Image.BICUBIC
@@ -730,102 +729,93 @@ class WatermarkEngine:
     
     @classmethod
     def _create_center_stamp(cls, size: Tuple[int, int]) -> Image.Image:
-        """Создаёт крупный центральный водяной знак"""
+        """Создаёт крупный центральный водяной знак — ЗАМЕТНЫЙ"""
         layer = Image.new("RGBA", size, (0, 0, 0, 0))
         draw = ImageDraw.Draw(layer)
         
         width, height = size
         
-        # Размер шрифта пропорционален ширине изображения
-        font_size = int(width * 0.18)
+        # Крупный размер — 22% ширины
+        font_size = int(width * 0.22)
         font = cls._get_font(font_size, bold=True)
         
         text = "DEMO"
         
-        # Двойной контур для чёткости
-        for offset in [(2, 2), (-2, -2), (0, 0)]:
-            bbox = draw.textbbox((0, 0), text, font=font)
-            tw = bbox[2] - bbox[0]
-            th = bbox[3] - bbox[1]
-            
-            center_x = width // 2 + offset[0]
-            center_y = height // 2 + offset[1]
-            
-            draw.text(
-                (center_x, center_y),
-                text, font=font,
-                fill=(255, 255, 255, 30),
-                anchor="mm",
-                stroke_width=2,
-                stroke_fill=(255, 255, 255, 20)
-            )
+        center_x = width // 2
+        center_y = height // 2
         
-        # Поворот на -25°
-        layer = layer.rotate(-25, expand=0, resample=Image.BICUBIC, fillcolor=(0, 0, 0, 0))
+        cls._draw_text_with_outline(
+            draw, (center_x, center_y), text, font,
+            fill=(255, 255, 255, 90),
+            outline=(0, 0, 0, 60),
+            outline_width=4
+        )
+        
+        # Второй слой — красный "NOT VALID"
+        font2 = cls._get_font(int(width * 0.10), bold=True)
+        cls._draw_text_with_outline(
+            draw, (center_x, center_y + int(width * 0.13)),
+            "NOT VALID", font2,
+            fill=(255, 50, 50, 120),
+            outline=(0, 0, 0, 80),
+            outline_width=2
+        )
+        
+        layer = layer.rotate(-20, expand=0, resample=Image.BICUBIC, fillcolor=(0, 0, 0, 0))
         
         return layer
     
     @classmethod
     def _create_microtext_border(cls, size: Tuple[int, int]) -> Image.Image:
-        """Создаёт микротекст по краям изображения"""
+        """Создаёт микротекст по краям"""
         layer = Image.new("RGBA", size, (0, 0, 0, 0))
         draw = ImageDraw.Draw(layer)
         
         width, height = size
-        font = cls._get_font(14, bold=False)
+        font = cls._get_font(16, bold=True)
         
-        # Верхняя граница
-        text = cls.MICRO_TEXT * ((width // 200) + 2)
-        draw.text((10, 8), text, font=font, fill=(255, 255, 255, 55))
+        text = cls.MICRO_TEXT * ((width // 180) + 3)
         
-        # Нижняя граница
-        draw.text((10, height - 22), text, font=font, fill=(255, 255, 255, 55))
+        # Верхняя полоса
+        draw.text((10, 6), text, font=font, fill=(255, 255, 255, 130))
+        draw.text((11, 7), text, font=font, fill=(0, 0, 0, 60))
         
-        # Левая граница (вертикально)
-        for y in range(30, height - 30, 20):
-            draw.text((6, y), "D", font=font, fill=(255, 255, 255, 45))
+        # Нижняя полоса
+        draw.text((10, height - 24), text, font=font, fill=(255, 255, 255, 130))
+        draw.text((11, height - 23), text, font=font, fill=(0, 0, 0, 60))
         
-        # Правая граница
-        for y in range(30, height - 30, 20):
-            draw.text((width - 18, y), "S", font=font, fill=(255, 255, 255, 45))
+        # Боковые метки
+        for y in range(30, height - 30, 18):
+            draw.text((6, y), "D", font=font, fill=(255, 255, 255, 120))
+            draw.text((width - 18, y), "S", font=font, fill=(255, 255, 255, 120))
         
         return layer
     
     @classmethod
     def _add_noise_and_grain(cls, image: Image.Image) -> Image.Image:
         """Добавляет шум и зернистость"""
-        # Конвертируем в RGB для добавления шума
         rgb_image = image.convert("RGB")
         pixels = rgb_image.load()
         
         width, height = rgb_image.size
         
-        # Случайный шум
-        for _ in range(width * height // 150):
+        # Более интенсивный шум
+        for _ in range(width * height // 60):
             x = random.randint(0, width - 1)
             y = random.randint(0, height - 1)
             r, g, b = pixels[x, y]
-            noise = random.randint(-20, 20)
+            noise = random.randint(-30, 30)
             pixels[x, y] = (
                 max(0, min(255, r + noise)),
                 max(0, min(255, g + noise)),
                 max(0, min(255, b + noise))
             )
         
-        # Возвращаем RGBA
         return rgb_image.convert("RGBA")
     
     @classmethod
     def apply(cls, image: Image.Image) -> Image.Image:
-        """
-        Применяет полный набор водяных знаков к изображению.
-        
-        Слои (снизу вверх):
-        1. Диагональная сетка текста
-        2. Центральный крупный знак
-        3. Микротекст по краям
-        4. Шум и зернистость
-        """
+        """Применяет полный набор водяных знаков"""
         base = image.copy().convert("RGBA")
         width, height = base.size
         
@@ -843,10 +833,6 @@ class WatermarkEngine:
         
         # Слой 4: Шум
         base = cls._add_noise_and_grain(base)
-        
-        # Лёгкое понижение контраста для "размытия" водяных знаков
-        enhancer = ImageEnhance.Contrast(base.convert("RGB"))
-        base = enhancer.enhance(0.98).convert("RGBA")
         
         return base
 
@@ -1044,7 +1030,6 @@ class Keyboards:
     def main_menu(categories: List[str]) -> InlineKeyboardMarkup:
         buttons = []
         
-        # По две категории в ряд для компактности
         for i in range(0, len(categories), 2):
             row = []
             for cat in categories[i:i + 2]:
@@ -1102,15 +1087,6 @@ class Keyboards:
                 callback_data="cancel_post"
             )]
         ])
-    
-    @staticmethod
-    def back_to_menu() -> InlineKeyboardMarkup:
-        return InlineKeyboardMarkup(inline_keyboard=[
-            [InlineKeyboardButton(
-                text=f"{Emoji.HOME} В главное меню",
-                callback_data="back_to_menu"
-            )]
-        ])
 
 
 # ==================== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ UI ====================
@@ -1145,7 +1121,7 @@ def format_input_guide(random_data: List[str]) -> str:
     return "\n".join(lines)
 
 
-def format_template_caption(category: str, template_name: str, 
+def format_template_caption(category: str, template_name: str,
                             current: int, total: int) -> str:
     """Формирует подпись к фото шаблона"""
     return (
