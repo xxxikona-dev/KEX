@@ -46,7 +46,7 @@ LABEL_PATH = os.path.join(BASE_DIR, "Label.JPG")
 ADMIN_IDS = [5153650495, 8225633174]
 
 # Канал для проверки подписки
-REQUIRED_CHANNEL = "@cdgg_shops"
+REQUIRED_CHANNEL = "@cdgg_shopz"
 
 # Цена одной генерации в USDT
 PRICE_PER_PHOTO = 1
@@ -458,7 +458,11 @@ def format_passport_number(text: str) -> str:
 
 
 def generate_scode_lines(data: List[str]) -> List[str]:
-    """Генерирует две строки в формате scode"""
+    """
+    Генерирует две строки в формате scode из 10 строк данных.
+    
+    ИЗМЕНЕНИЕ: после отчества ставится знак '<' вместо цифры '3'.
+    """
     lastname = Transliterator.transliterate(data[0])
     firstname = Transliterator.transliterate(data[1])
     patronymic = Transliterator.transliterate(data[2])
@@ -487,11 +491,11 @@ def generate_scode_lines(data: List[str]) -> List[str]:
         birth_short = "000000"
         issue_short = "000000"
     
-    # Первая строка
-    line1 = f"PNRUS{lastname}<<{firstname}<{patronymic}3"
+    # ПЕРВАЯ СТРОКА: после отчества ставится '<' вместо '3'
+    line1 = f"PNRUS{lastname}<<{firstname}<{patronymic}<"
     line1 = line1.ljust(44, '<')
     
-    # Вторая строка
+    # ВТОРАЯ СТРОКА
     random_digits = f"{random.randint(0, 99):02d}"
     line2 = f"{passport_number}RUS{birth_short}{gender_code}{'<' * 7}7{issue_short}{department_code}<{random_digits}"
     line2 = line2.ljust(44, '<')
