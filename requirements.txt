@@ -2,18 +2,16 @@
 aiogram>=3.13,<4.0
 python-dotenv>=1.0.0
 
-# --- Работа с PSD и шрифтами ---
+# --- PSD / шрифты ---
 psd-tools[composite]>=1.9.30
 fonttools>=4.50.0
 
 # --- Изображения ---
 Pillow>=10.0.0
-numpy>=1.24.0
+# rembg требует numpy <= 2.3.5 (см. issue #870) — иначе DLL-ошибка на Windows
+numpy>=1.24.0,<2.4.0
 
-# --- Опциональные интеграции ---
-# CryptoBot (оплата)
-aiocryptopay>=1.0.0
-# Gemini (обработка фото лица)
+# --- Опционально ---
+aiocryptopay>=0.4.8
 google-genai>=1.0.0
-# rembg (удаление фона) — CPU-вариант, тянет onnxruntime
 rembg[cpu]>=2.0.50
